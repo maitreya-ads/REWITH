@@ -3,355 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LINE 智能分流系統</title>
+    <title>LINE</title>
     <style>
-        * {
+        body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
-            background: linear-gradient(135deg, #06C755 0%, #00B900 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 30px;
-            padding: 50px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            text-align: center;
-            max-width: 550px;
-            width: 100%;
-            animation: slideIn 0.6s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .line-logo {
-            width: 100px;
-            height: 100px;
             background: #06C755;
-            border-radius: 25px;
-            margin: 0 auto 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3em;
-            box-shadow: 0 8px 25px rgba(6, 199, 85, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .line-logo::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        h1 {
-            font-size: 2.2em;
-            color: #333;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-
-        .subtitle {
-            color: #06C755;
-            font-weight: 600;
-            margin-bottom: 25px;
-            font-size: 1.05em;
-        }
-
-        .status {
-            color: #666;
-            margin-bottom: 25px;
-            font-size: 1.1em;
-        }
-
-        .progress-container {
-            background: #f0f0f0;
-            border-radius: 20px;
-            height: 8px;
-            margin: 25px 0;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            background: linear-gradient(90deg, #06C755, #00B900);
-            height: 100%;
-            width: 0%;
-            border-radius: 20px;
-            animation: progress 1.5s ease-out forwards;
-        }
-
-        @keyframes progress {
-            0% { width: 0%; }
-            100% { width: 100%; }
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 30px 0;
-        }
-
-        .info-card {
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            padding: 20px;
-            border-radius: 15px;
-            border-left: 4px solid #06C755;
-        }
-
-        .info-label {
-            font-size: 0.85em;
-            color: #666;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .info-value {
-            font-size: 1.5em;
-            font-weight: 700;
-            color: #333;
-        }
-
-        .strategy-info {
-            background: linear-gradient(135deg, rgba(6, 199, 85, 0.1), rgba(0, 185, 0, 0.1));
-            padding: 20px;
-            border-radius: 15px;
-            margin: 25px 0;
-            border: 2px solid rgba(6, 199, 85, 0.3);
-        }
-
-        .strategy-title {
-            font-weight: 600;
-            color: #06C755;
-            margin-bottom: 10px;
-            font-size: 1.1em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .strategy-desc {
-            color: #666;
-            font-size: 0.95em;
-            line-height: 1.6;
-        }
-
-        .stats-badge {
-            display: inline-block;
-            background: #06C755;
-            color: white;
-            padding: 6px 15px;
-            border-radius: 15px;
-            font-size: 0.85em;
-            font-weight: 600;
-            margin: 5px;
-        }
-
-        .manual-link {
-            display: none;
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 2px dashed #e0e0e0;
-        }
-
-        .manual-link.show {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .btn-line {
-            display: inline-block;
-            background: linear-gradient(135deg, #06C755, #00B900);
-            color: white;
-            padding: 18px 50px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.2em;
-            box-shadow: 0 6px 20px rgba(6, 199, 85, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .btn-line:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(6, 199, 85, 0.6);
-        }
-
-        .note {
-            margin-top: 25px;
-            color: #999;
-            font-size: 0.85em;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 35px 25px;
-            }
-
-            h1 {
-                font-size: 1.7em;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="line-logo">💬</div>
-        
-        <h1>LINE 加好友</h1>
-        <p class="subtitle">智能分流系統 v2.0</p>
-        
-        <p class="status" id="status">正在為您智能分配連結...</p>
-
-        <div class="progress-container">
-            <div class="progress-bar"></div>
-        </div>
-
-        <div class="info-grid">
-            <div class="info-card">
-                <div class="info-label">當前路線</div>
-                <div class="info-value" id="currentRoute">#1</div>
-            </div>
-            <div class="info-card">
-                <div class="info-label">總訪問</div>
-                <div class="info-value" id="totalVisits">0</div>
-            </div>
-        </div>
-
-        <div class="strategy-info">
-            <div class="strategy-title">
-                <span>🎯</span>
-                <span id="strategyName">輪流分配</span>
-            </div>
-            <div class="strategy-desc" id="strategyDesc">
-                系統採用輪流策略，確保流量均勻分配至各連結
-            </div>
-            <div style="margin-top: 15px;">
-                <span class="stats-badge">路線 A: <span id="linkACount">0</span> 次</span>
-                <span class="stats-badge">路線 B: <span id="linkBCount">0</span> 次</span>
-            </div>
-        </div>
-
-        <div class="manual-link" id="manualLink">
-            <p style="color: #666; margin-bottom: 15px; font-weight: 500;">
-                如果沒有自動跳轉，請點擊下方按鈕：
-            </p>
-            <a href="#" class="btn-line" id="manualButton">
-                ▶️ 開啟 LINE
-            </a>
-        </div>
-
-        <p class="note">
-            ⚡ 自動跳轉中，請稍候...
-        </p>
-    </div>
-
     <script>
         // LINE連結配置
-        const CONFIG = {
-            links: [
-                {
-                    url: 'https://line.me/ti/p/WaqGWU7d6G',
-                    name: '路線 A'
-                },
-                {
-                    url: 'https://line.me/ti/p/LacYF5hDXr',
-                    name: '路線 B'
-                }
-            ],
-            strategies: {
-                // 策略1: 輪流分配（預設）
-                roundRobin: {
-                    name: '輪流分配',
-                    desc: '系統採用輪流策略，確保流量均勻分配至各連結',
-                    select: function(links, stats) {
-                        const index = stats.totalVisits % links.length;
-                        return index;
-                    }
-                },
-                // 策略2: 隨機分配
-                random: {
-                    name: '隨機分配',
-                    desc: '隨機選擇連結，實現自然流量分散',
-                    select: function(links) {
-                        return Math.floor(Math.random() * links.length);
-                    }
-                },
-                // 策略3: 負載均衡
-                loadBalance: {
-                    name: '負載均衡',
-                    desc: '優先選擇使用次數較少的連結，達到完美平衡',
-                    select: function(links, stats) {
-                        const counts = stats.linkCounts;
-                        let minIndex = 0;
-                        let minCount = counts[0] || 0;
-                        
-                        for (let i = 1; i < counts.length; i++) {
-                            if ((counts[i] || 0) < minCount) {
-                                minCount = counts[i] || 0;
-                                minIndex = i;
-                            }
-                        }
-                        return minIndex;
-                    }
-                },
-                // 策略4: 時間分配
-                timeBased: {
-                    name: '時間分配',
-                    desc: '根據當前時間（小時）自動分配連結',
-                    select: function(links) {
-                        const hour = new Date().getHours();
-                        return hour % links.length;
-                    }
-                }
-            }
-        };
+        const LINE_LINKS = [
+            'https://line.me/ti/p/WaqGWU7d6G',  // 路線 A
+            'https://line.me/ti/p/LacYF5hDXr'   // 路線 B
+        ];
 
-        // 統計數據管理
-        class StatsManager {
+        // 負載均衡器
+        class LoadBalancer {
             constructor() {
-                this.storageKey = 'lineRedirectStats';
+                this.storageKey = 'lb_stats';
                 this.load();
             }
 
@@ -359,92 +31,48 @@
                 const data = localStorage.getItem(this.storageKey);
                 if (data) {
                     const stats = JSON.parse(data);
-                    this.totalVisits = stats.totalVisits || 0;
-                    this.linkCounts = stats.linkCounts || [0, 0];
+                    this.counts = stats.counts || [0, 0];
                 } else {
-                    this.totalVisits = 0;
-                    this.linkCounts = [0, 0];
+                    this.counts = [0, 0];
                 }
             }
 
             save() {
                 localStorage.setItem(this.storageKey, JSON.stringify({
-                    totalVisits: this.totalVisits,
-                    linkCounts: this.linkCounts
+                    counts: this.counts
                 }));
             }
 
-            increment(linkIndex) {
-                this.totalVisits++;
-                this.linkCounts[linkIndex] = (this.linkCounts[linkIndex] || 0) + 1;
-                this.save();
+            select() {
+                // 選擇使用次數最少的路線
+                let minIndex = 0;
+                let minCount = this.counts[0];
+                
+                for (let i = 1; i < this.counts.length; i++) {
+                    if (this.counts[i] < minCount) {
+                        minCount = this.counts[i];
+                        minIndex = i;
+                    }
+                }
+                
+                return minIndex;
             }
 
-            reset() {
-                this.totalVisits = 0;
-                this.linkCounts = [0, 0];
+            increment(index) {
+                this.counts[index]++;
                 this.save();
             }
         }
 
-        // 初始化
-        const stats = new StatsManager();
-        const currentStrategy = CONFIG.strategies.roundRobin; // 可以改成其他策略
-
-        // 更新UI顯示統計
-        function updateUI(selectedIndex) {
-            document.getElementById('totalVisits').textContent = stats.totalVisits;
-            document.getElementById('currentRoute').textContent = `#${selectedIndex + 1}`;
-            document.getElementById('linkACount').textContent = stats.linkCounts[0] || 0;
-            document.getElementById('linkBCount').textContent = stats.linkCounts[1] || 0;
-            document.getElementById('strategyName').textContent = currentStrategy.name;
-            document.getElementById('strategyDesc').textContent = currentStrategy.desc;
-        }
-
-        // 執行跳轉
-        function performRedirect() {
-            // 選擇連結
-            const selectedIndex = currentStrategy.select(CONFIG.links, stats);
-            const selectedLink = CONFIG.links[selectedIndex];
+        // 立即執行跳轉
+        (function() {
+            const balancer = new LoadBalancer();
+            const selectedIndex = balancer.select();
+            balancer.increment(selectedIndex);
             
-            // 更新統計
-            stats.increment(selectedIndex);
-            
-            // 更新UI
-            updateUI(selectedIndex);
-            document.getElementById('status').textContent = `正在跳轉至 ${selectedLink.name}...`;
-            
-            // 設置手動連結
-            const manualButton = document.getElementById('manualButton');
-            manualButton.href = selectedLink.url;
-            
-            // 延遲跳轉
-            setTimeout(() => {
-                window.location.href = selectedLink.url;
-            }, 1500);
-
-            // 3秒後顯示手動連結
-            setTimeout(() => {
-                document.getElementById('manualLink').classList.add('show');
-            }, 3000);
-
-            // 輸出日誌
-            console.log('=== LINE 智能分流系統 ===');
-            console.log(`策略: ${currentStrategy.name}`);
-            console.log(`選擇: ${selectedLink.name} (索引 ${selectedIndex})`);
-            console.log(`總訪問: ${stats.totalVisits}`);
-            console.log(`路線分佈: A=${stats.linkCounts[0]}, B=${stats.linkCounts[1]}`);
-        }
-
-        // 頁面載入時執行
-        window.onload = performRedirect;
-
-        // 開發者功能：重置統計（在console中執行 resetStats()）
-        window.resetStats = function() {
-            stats.reset();
-            console.log('統計數據已重置');
-            location.reload();
-        };
+            // 立即跳轉
+            window.location.replace(LINE_LINKS[selectedIndex]);
+        })();
     </script>
 </body>
 </html>
