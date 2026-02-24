@@ -1,78 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINE</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: #06C755;
-        }
-    </style>
 </head>
 <body>
     <script>
-        // LINE連結配置
-        const LINE_LINKS = [
-            'https://line.me/ti/p/WaqGWU7d6G',  // 路線 A
-            'https://line.me/ti/p/LacYF5hDXr'   // 路線 B
+        const links = [
+            'https://line.me/ti/p/WaqGWU7d6G',
+            'https://line.me/ti/p/LacYF5hDXr'
         ];
-
-        // 負載均衡器
-        class LoadBalancer {
-            constructor() {
-                this.storageKey = 'lb_stats';
-                this.load();
-            }
-
-            load() {
-                const data = localStorage.getItem(this.storageKey);
-                if (data) {
-                    const stats = JSON.parse(data);
-                    this.counts = stats.counts || [0, 0];
-                } else {
-                    this.counts = [0, 0];
-                }
-            }
-
-            save() {
-                localStorage.setItem(this.storageKey, JSON.stringify({
-                    counts: this.counts
-                }));
-            }
-
-            select() {
-                // 選擇使用次數最少的路線
-                let minIndex = 0;
-                let minCount = this.counts[0];
-                
-                for (let i = 1; i < this.counts.length; i++) {
-                    if (this.counts[i] < minCount) {
-                        minCount = this.counts[i];
-                        minIndex = i;
-                    }
-                }
-                
-                return minIndex;
-            }
-
-            increment(index) {
-                this.counts[index]++;
-                this.save();
-            }
-        }
-
-        // 立即執行跳轉
-        (function() {
-            const balancer = new LoadBalancer();
-            const selectedIndex = balancer.select();
-            balancer.increment(selectedIndex);
-            
-            // 立即跳轉
-            window.location.replace(LINE_LINKS[selectedIndex]);
-        })();
+        
+        let count = parseInt(localStorage.getItem('c') || '0');
+        window.location.replace(links[count % 2]);
+        localStorage.setItem('c', count + 1);
     </script>
 </body>
 </html>
